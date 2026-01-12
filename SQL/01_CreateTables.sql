@@ -135,13 +135,30 @@ BEGIN
         CreatedDate DATETIME2 NOT NULL DEFAULT GETUTCDATE(),
         ModifiedDate DATETIME2 NOT NULL DEFAULT GETUTCDATE(),
         CONSTRAINT FK_Salespersons_Manager FOREIGN KEY (ManagerId) REFERENCES Salespersons(SalespersonId),
-        CONSTRAINT FK_Salespersons_Status FOREIGN KEY (StatusId) REFERENCES Statuses(StatusId),
-        CONSTRAINT UQ_Salespersons_FirstName_LastName_StartDate UNIQUE (FirstName, LastName, StartDate)
+        CONSTRAINT FK_Salespersons_Status FOREIGN KEY (StatusId) REFERENCES Statuses(StatusId)
     );
 
     CREATE INDEX IX_Salespersons_FirstName_LastName ON Salespersons (FirstName, LastName);
     CREATE INDEX IX_Salespersons_ManagerId ON Salespersons (ManagerId);
     CREATE INDEX IX_Salespersons_StatusId ON Salespersons (StatusId);
+    
+    -- Filtered unique index: only active salespersons must have unique FirstName + LastName
+    CREATE UNIQUE INDEX UQ_Salespersons_Active_FirstName_LastName 
+        ON Salespersons (FirstName, LastName) 
+        WHERE StatusId = 1;
+END
+
+-- Migration: Update existing constraint if table already exists
+IF EXISTS (SELECT 1 FROM sys.objects WHERE name = 'UQ_Salespersons_FirstName_LastName_StartDate' AND type = 'UQ')
+BEGIN
+    ALTER TABLE Salespersons DROP CONSTRAINT UQ_Salespersons_FirstName_LastName_StartDate;
+END
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'UQ_Salespersons_Active_FirstName_LastName' AND object_id = OBJECT_ID('Salespersons'))
+BEGIN
+    CREATE UNIQUE INDEX UQ_Salespersons_Active_FirstName_LastName 
+        ON Salespersons (FirstName, LastName) 
+        WHERE StatusId = 1;
 END
 
 -- Add SalespersonId to Users table (after Salespersons table exists)
