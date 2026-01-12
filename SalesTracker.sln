@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalesTracker.DataAccess", "SalesTracker.DataAccess\SalesTracker.DataAccess.csproj", "{AD54E408-754E-45CD-8A75-0F33A98F7326}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalesTracker.Api", "SalesTracker.Api\SalesTracker.Api.csproj", "{C6507251-110F-401E-BAEF-A792F3E86DFA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AD54E408-754E-45CD-8A75-0F33A98F7326}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AD54E408-754E-45CD-8A75-0F33A98F7326}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AD54E408-754E-45CD-8A75-0F33A98F7326}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AD54E408-754E-45CD-8A75-0F33A98F7326}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C6507251-110F-401E-BAEF-A792F3E86DFA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C6507251-110F-401E-BAEF-A792F3E86DFA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C6507251-110F-401E-BAEF-A792F3E86DFA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C6507251-110F-401E-BAEF-A792F3E86DFA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
